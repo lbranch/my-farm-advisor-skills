@@ -12,6 +12,11 @@ Edits should stay in this folder and its children unless the user explicitly ask
 
 Read `README.md` first. Review `scripts/install.sh`, `src/scripts/bootstrap_runtime.py`, and `src/scripts/run_farm_pipeline.py` before changing runtime or pipeline behavior. Read `../data-sources/INDEX.md` for related rebuild and reporting workflows.
 
+### Subskills
+
+- [grower-web-map](grower-web-map/AGENTS.md) — interactive Leaflet map per grower
+- [field-health-dashboard](field-health-dashboard/AGENTS.md) — self-contained Plotly dashboard with health scores, NDVI, weather, and soil for every grower; full guide in `field-health-dashboard/GUIDE.md`
+
 ## Runtime contract
 
 - `DATA_PIPELINE_DATA_ROOT` is required and must be an absolute writable path outside the skill checkout.

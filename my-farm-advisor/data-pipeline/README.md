@@ -44,6 +44,11 @@ This subskill ships the scripts that build the data-pipeline reports and
 posters. Each runtime host creates its own virtualenv inside the data tree on
 first run; the scripts auto-bootstrap that environment before continuing.
 
+## Subskills
+
+- [grower-web-map](grower-web-map/GUIDE.md) — lightweight interactive Leaflet map per grower
+- [field-health-dashboard](field-health-dashboard/GUIDE.md) — self-contained Plotly dashboard of field health scores for every grower or one, laid out on Ben Shneiderman's design principles
+
 ## Quick start
 
 ```bash

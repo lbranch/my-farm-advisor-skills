@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root {
+  --ink: #10263b; --body: #26374a; --muted: #5c6b7a; --line: #dfe3e8; --grid: #e6eaee;
+  --bg: #f4f6f8; --paper: #ffffff; --accent: #1f5f99; --accent-soft: #e4eef7;
+  --gold: #c9a227; --faded: #c9ced5; --faded-ink: #7c8894;
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bar: 60px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 14px/1.5 var(--font); }
+h1, h2, h3, h4 { color: var(--ink); line-height: 1.25; margin: 0; }
+h2 { font-size: 22px; font-weight: 650; }
+h3 { font-size: 16px; font-weight: 650; margin: 0 0 6px; }
+h4 { font-size: 14px; margin: 0 0 4px; }
+p { margin: 0 0 8px; }
+a { color: var(--accent); }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--gold); outline-offset: 1px;
+}
+.wrap { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 6px; z-index: 100; background: #fff; color: var(--ink); padding: 8px 12px; border: 2px solid var(--accent); }
+.skip:focus { left: 8px; }
+
+/* masthead and the three-step strip */
+.masthead { background: var(--ink); color: #fff; border-bottom: 4px solid var(--gold); }
+.masthead .wrap { padding-top: 22px; padding-bottom: 20px; }
+.eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5c6b7a; font-weight: 650; }
+.masthead .eyebrow { color: #c9d6e3; }
+.masthead h1 { margin: 0 0 6px; font-size: 30px; color: #fff; font-weight: 650; }
+.lede { margin: 0; max-width: 78ch; color: #e3e9f0; font-size: 16px; }
+.stamp { margin: 8px 0 0; font-size: 12px; color: #9fb3c8; }
+.mantra { background: #fff; border-bottom: 1px solid var(--line); }
+.mantra ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.mantra li + li { border-left: 1px solid var(--line); }
+.mantra a { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; padding: 12px 16px; color: inherit; text-decoration: none; }
+.mantra a:hover, .mantra a:focus-visible { background: var(--accent-soft); }
+.mantra .n { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 650; font-size: 15px; display: grid; place-items: center; margin-top: 2px; }
+.mantra .t { font-weight: 650; color: var(--ink); }
+.mantra .d { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+/* filter bar */
+.controls { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px rgba(16, 38, 59, .08); }
+.controls-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: var(--bar); padding-top: 8px; padding-bottom: 8px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.seg button { border: 0; border-left: 1px solid var(--line); background: transparent; padding: 6px 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.seg button:first-child { border-left: 0; }
+.seg button:hover { background: var(--accent-soft); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 3px 11px 3px 6px; font-weight: 600; color: var(--ink); }
+.chip .sw { width: 13px; height: 13px; border-radius: 50%; background: var(--c, #999); }
+.chip .n { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="false"] { color: var(--faded-ink); border-style: dashed; }
+.chip[aria-pressed="false"] .sw { background: #fff; border: 2px solid var(--c); width: 11px; height: 11px; }
+.chip:hover { border-color: var(--accent); }
+.status { margin: 0; font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.status b { font-size: 15px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tag { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); padding: 2px 4px 2px 9px; font-size: 13px; }
+.tag button { border: 0; background: transparent; color: var(--accent); font-weight: 700; padding: 0 5px; border-radius: 4px; line-height: 1.2; }
+.tag button:hover { background: #fff; }
+.spacer { flex: 1 1 0; min-width: 0; }
+.btns { display: inline-flex; gap: 8px; }
+.btn { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px 12px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: #174a78; }
+.btn:disabled { color: var(--faded-ink); border-color: var(--line); background: #fff; cursor: default; }
+
+/* layout */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 20px; align-items: start; padding-top: 20px; padding-bottom: 20px; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 20px; margin-bottom: 20px; scroll-margin-top: calc(var(--bar) + 12px); }
+.panel-head { margin-bottom: 12px; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.headrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 12px; }
+.headrow h2, .headrow p { margin: 0; }
+.note { font-size: 13px; color: var(--muted); }
+.cap { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+figure.fig { margin: 0; }
+figcaption { margin: 0 0 6px; font-size: 14px; }
+figcaption strong { color: var(--ink); font-weight: 650; }
+figcaption span { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+/* A colour key inside a caption: one line of swatches and names. */
+figcaption span.cl { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); white-space: nowrap; margin: 0 12px 2px 0; }
+figcaption .cl .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(16, 38, 59, .35); }
+.plot { width: 100%; position: relative; }
+.plot-empty { display: grid; place-items: center; min-height: 120px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; text-align: center; padding: 20px; border: 1px dashed var(--line); border-radius: 8px; }
+.muted { color: var(--faded-ink); font-size: 12px; }
+
+/* overview */
+.kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.kpi { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; min-height: 88px; }
+.kpi .k { margin: 0 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 650; }
+.kpi .v { margin: 0; font-size: 26px; font-weight: 650; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kpi .v small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 3px; }
+.kpi .s { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.kpi.em { border-left: 5px solid var(--c, var(--accent)); }
+.sustain { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 10px; }
+.tile { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: #fff; text-align: left; display: flex; flex-direction: column; gap: 4px; min-height: 104px; }
+.tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile:hover { border-color: var(--accent); }
+.tile .k { font-weight: 650; color: var(--ink); font-size: 13px; line-height: 1.25; }
+.tile .c { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.tile .bar { height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; margin-top: auto; }
+.tile .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.tile .n { font-size: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.overview-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.findings { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 6px; background: #fbfcfd; margin-top: 16px; }
+.findings ol { margin: 4px 0 6px; padding-left: 20px; columns: 2; column-gap: 36px; }
+.findings li { margin: 0 0 8px; line-height: 1.45; break-inside: avoid; }
+
+/* map */
+.map-wrap { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.plot-map { height: 540px; background: #e9edf1; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12px; color: var(--muted); }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; border: 1px solid rgba(16, 38, 59, .35); }
+.rotlegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.rotwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.rot { border-collapse: collapse; width: 100%; font-size: 12px; }
+.rot th, .rot td { padding: 2px 4px; text-align: center; border-bottom: 1px solid var(--grid); }
+.rot th { font-weight: 650; color: var(--muted); background: #fbfcfd; position: sticky; top: 0; }
+.rot th:first-child, .rot td:first-child { text-align: left; padding-left: 10px; white-space: nowrap; position: sticky; left: 0; background: #fff; }
+.rot th:first-child { background: #fbfcfd; z-index: 2; }
+.rot th small { display: block; font-weight: 400; color: var(--faded-ink); text-transform: capitalize; }
+.rot td.f { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.rot tr.sel td { background: var(--accent-soft); }
+.rot tr.sel td.f { box-shadow: inset 3px 0 0 var(--accent); }
+.rot tr { cursor: pointer; }
+.rot tr:hover td { background: #f1f5f9; }
+.rot tr.sel:hover td { background: var(--accent-soft); }
+.crop { display: inline-block; min-width: 38px; padding: 2px 6px; border-radius: 4px; background: var(--c); color: #fff; font-weight: 650; border: 2px solid transparent; }
+.crop.kind-predicted { border-style: dashed; border-color: rgba(255, 255, 255, .95); }
+.crop.kind-reported { border-style: dotted; border-color: rgba(255, 255, 255, .95); }
+.crop.none { background: var(--grid); color: var(--faded-ink); font-weight: 400; }
+
+/* explore */
+.chiprow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.lbl { font-size: 13px; color: var(--muted); font-weight: 650; }
+.qchip { border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 4px 12px; font-weight: 600; color: var(--ink); }
+.qchip .n { color: var(--muted); font-weight: 400; margin-left: 5px; font-variant-numeric: tabular-nums; }
+.qchip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.qchip[aria-pressed="true"] .n { color: #dbe8f4; }
+.qchip:hover { border-color: var(--accent); }
+.axisbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 8px; font-size: 13px; }
+.axisbar label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+select { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 4px 6px; color: var(--ink); max-width: 230px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+/* weather */
+.wx-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.wx-panel h3 { margin: 0 0 2px; }
+.wx-panel .sub { margin: 0 0 6px; }
+.wx-panel .plot { border: 1px solid var(--line); border-radius: 8px; }
+
+/* actions */
+.issue { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 12px 16px; margin-bottom: 12px; border-left: 5px solid var(--c); }
+.issue .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.issue .head h3 { margin: 0; }
+.issue .cnt { font-size: 13px; color: var(--muted); }
+.issue p { margin: 6px 0 0; }
+.issue .decide { font-size: 14px; color: var(--ink); }
+.issue .decide b { color: var(--accent); }
+.issue .resp { font-size: 13px; color: var(--body); }
+.fields { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.fchip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 3px 10px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.fchip:hover { border-color: var(--accent); background: var(--accent-soft); }
+.fchip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+.fchip .lv { font-size: 10px; font-weight: 800; letter-spacing: .04em; padding: 1px 5px; border-radius: 3px; background: var(--c); color: #fff; text-transform: uppercase; }
+.fchip.sel .lv { background: rgba(255, 255, 255, .25); }
+.lvl-high { --c: #d73027; }
+.lvl-medium { --c: #e08a2c; }
+.lvl-note { --c: #5c6b7a; }
+
+/* scoring */
+.formula { font-family: Consolas, "SF Mono", Menlo, monospace; background: #f4f6f8; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--ink); font-size: 13px; overflow-x: auto; }
+.formula .line { display: block; line-height: 1.55; }
+.formula .line + .line { margin-top: 6px; }
+.steppers { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin: 12px 0; }
+.step { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; display: grid; grid-template-columns: 10px 1fr auto; column-gap: 10px; align-items: center; }
+.step .sw { width: 10px; height: 34px; border-radius: 3px; background: var(--c); }
+.step .nm { font-weight: 650; color: var(--ink); font-size: 13px; line-height: 1.25; }
+.step .ds { font-size: 12px; color: var(--muted); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.step .ctl { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+.step .ctl button { border: 0; background: #fff; width: 26px; height: 28px; font-size: 16px; font-weight: 650; color: var(--accent); }
+.step .ctl button:hover:not(:disabled) { background: var(--accent-soft); }
+.step .ctl button:disabled { color: var(--faded); cursor: default; }
+.step .ctl output { min-width: 44px; text-align: center; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; font-size: 13px; }
+.step.changed { border-color: var(--accent); }
+.notice { border-radius: 8px; padding: 8px 12px; background: #fff7e0; border: 1px solid #f0d68a; color: #6b5410; font-size: 13px; }
+.notice:empty { display: none; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(410px, 1fr)); gap: 14px; margin-top: 12px; }
+.rules h4 { margin: 0 0 4px; }
+.rules table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rules caption { text-align: left; color: var(--muted); font-size: 12px; padding: 2px 0 6px; caption-side: top; }
+.rules th, .rules td { padding: 3px 6px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; }
+.rules th { color: var(--muted); font-weight: 650; font-size: 12px; }
+.rules td.pt { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); font-weight: 600; }
+.rules .why { color: var(--muted); font-size: 12px; }
+.rules td:first-child { border-left: 4px solid var(--c); }
+
+/* table */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; padding-bottom: 1px; }
+/* While columns lie beyond the right edge, that edge fades into a shadow. The
+ * white band moves with the table and the shadow stays with the window. */
+.tablewrap.more {
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0), #fff 70%) right / 40px 100% no-repeat local,
+    linear-gradient(to left, rgba(16, 38, 59, .18), rgba(16, 38, 59, 0)) right / 18px 100% no-repeat scroll;
+}
+table.data { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data th, .data td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: right; }
+.data th { background: #fbfcfd; color: var(--muted); font-size: 12px; font-weight: 650; position: sticky; top: 0; cursor: pointer; user-select: none; }
+.data th:first-child, .data td:first-child { text-align: left; }
+.data th.nosort { cursor: default; }
+.data th .arr { color: var(--accent); margin-left: 3px; }
+.data tbody tr:hover td { background: #f1f5f9; }
+.data tbody tr { cursor: pointer; }
+.data tbody tr.sel td { background: var(--accent-soft); }
+.data tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.data th:first-child, .data td:first-child { position: sticky; left: 0; background: #fff; z-index: 1; }
+.data tbody tr:hover td:first-child { background: #f1f5f9; }
+.data tbody tr.sel td:first-child { background: var(--accent-soft); }
+.data .farm { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.data .band { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--ink); }
+.data .band i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; }
+
+/* field profile rail */
+.rail { position: sticky; top: calc(var(--bar) + 16px); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; max-height: calc(100vh - var(--bar) - 32px); display: flex; flex-direction: column; overflow: hidden; }
+.rail-toggle { display: none; }
+.rail-body { overflow-y: auto; padding: 16px 16px 18px; }
+.rail h3 { font-size: 20px; margin: 0; }
+.rail .where { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+.rail .dsel { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 3px 10px; font-weight: 600; }
+.rail .dsel:hover { border-color: var(--accent); background: var(--accent-soft); }
+.bigscore { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; }
+.bigscore .n { font-size: 46px; font-weight: 650; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+.bigscore .b { font-weight: 650; color: #fff; background: var(--c); padding: 2px 10px; border-radius: 12px; }
+.bigscore .base { font-size: 12px; color: var(--muted); }
+.ind { margin: 6px 0; }
+.ind .top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 1.3; }
+.ind .top b { color: var(--ink); font-weight: 600; }
+.ind .top span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ind .bar { height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; margin-top: 3px; }
+.ind .bar i { display: block; height: 100%; background: var(--c); border-radius: 4px; }
+.ind.lost .top b { color: #9a4a12; }
+.ind .ds { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.kv { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0 10px; }
+.kv td { padding: 3px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+.kv td:first-child { color: var(--muted); padding-right: 10px; }
+.kv td:last-child { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rail .issue { margin: 10px 0 0; }
+.rail .empty { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.list { list-style: none; margin: 8px 0 0; padding: 0; }
+.list button { display: flex; width: 100%; justify-content: space-between; gap: 8px; align-items: center; border: 0; border-bottom: 1px solid var(--grid); background: transparent; padding: 6px 2px; text-align: left; color: var(--ink); }
+.list button:hover { background: #f1f5f9; }
+.list .sc { font-weight: 650; font-variant-numeric: tabular-nums; }
+.list .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+
+/* footer */
+footer { background: var(--ink); color: #c9d6e3; font-size: 13px; }
+footer .wrap { padding-top: 28px; padding-bottom: 28px; }
+footer h2 { color: #fff; font-size: 16px; margin: 0 0 6px; }
+footer ul { margin: 0 0 14px; padding-left: 18px; }
+footer li { margin: 2px 0; line-height: 1.45; }
+footer a { color: #9cc4ec; }
+
+/* narrow screens: the profile becomes a sheet that rises from the bottom */
+@media (max-width: 1160px) {
+  .kpis, .sustain { grid-template-columns: repeat(3, 1fr); }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 40; border-radius: 14px 14px 0 0; max-height: 62vh; border-bottom: 0; transform: translateY(calc(100% - 46px)); transition: transform .22s ease; box-shadow: 0 -6px 20px rgba(16, 38, 59, .25); }
+  .rail.open { transform: none; }
+  .rail-toggle { display: block; flex: none; height: 46px; border: 0; background: var(--accent); color: #fff; font-weight: 650; width: 100%; }
+  .rail-toggle::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .6); margin: 0 auto 5px; }
+  .rail-body { display: none; }
+  .rail.open .rail-body { display: block; }
+}
+@media (max-width: 760px) {
+  .masthead h1 { font-size: 24px; }
+  .mantra ol { grid-template-columns: 1fr; }
+  .mantra li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .kpis, .sustain { grid-template-columns: repeat(2, 1fr); }
+  .overview-grid, .two { grid-template-columns: minmax(0, 1fr); }
+  .findings ol { columns: 1; }
+  .plot-map { height: 420px; }
+  .wrap { padding: 0 12px; }
+  .panel { padding: 14px 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rail { transition: none; }
+}
+@media print {
+  .controls, .skip, .rail-toggle { display: none; }
+  .rail { position: static; max-height: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to the charts</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Row crop intelligence</p>
+    <h1>__TITLE__</h1>
+    <p class="lede">__LEDE__</p>
+    <p class="stamp">Generated __GENERATED__</p>
+  </div>
+</header>
+
+<nav class="mantra" aria-label="How to read this dashboard">
+  <div class="wrap">
+    <ol>
+      <li><a href="#overview"><span class="n">1</span><span class="t">Overview first</span><span class="d">Scores, acreage and sustainability for every field in focus.</span></a></li>
+      <li><a href="#map"><span class="n">2</span><span class="t">Zoom and filter</span><span class="d">Zoom the map, then narrow the fields with band chips, quick filters and a box drawn on a chart.</span></a></li>
+      <li><a href="#fields"><span class="n">3</span><span class="t">Details on demand</span><span class="d">Select a field anywhere to read its profile, flagged issues and the numbers behind its score.</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<div class="controls" role="region" aria-label="Filters">
+  <div class="wrap controls-inner">
+    <div class="seg" id="farms" role="group" aria-label="Farm"></div>
+    <div class="chips" id="bands" role="group" aria-label="Health bands"></div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="tags" id="tags"></div>
+    <span class="spacer"></span>
+    <span class="btns">
+      <button class="btn" id="back" type="button" data-act="back" title="Undo the last change">Back</button>
+      <button class="btn" id="reset" type="button" data-act="reset">Reset filters</button>
+      <button class="btn primary" id="csv" type="button" data-act="csv">Download CSV</button>
+    </span>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <main class="main">
+
+    <section class="panel" id="overview" aria-labelledby="h-overview">
+      <div class="panel-head">
+        <p class="eyebrow">Step 1</p>
+        <h2 id="h-overview">Overview</h2>
+        <p class="sub">Every field in focus, counted together. The tiles recount as the filters change.</p>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="sustain" id="sustain" role="group" aria-label="Sustainability indicators"></div>
+      <div class="overview-grid">
+        <figure class="fig">
+          <figcaption><strong>Field Health Score, lowest first</strong><span id="rank-cap"></span></figcaption>
+          <div id="rank" class="plot"></div>
+        </figure>
+        <figure class="fig">
+          <figcaption><strong>Acreage by farm and field</strong><span>Treemap: tile area is acres and tile colour is the health band. Click a field tile to select it; click a farm header to show only that farm.</span></figcaption>
+          <div id="treemap" class="plot" style="height:400px"></div>
+        </figure>
+      </div>
+      <div class="findings" id="findings-box">
+        <h3>What the data says</h3>
+        <p class="note" id="findings-note"></p>
+        <ol id="findings"></ol>
+      </div>
+    </section>
+
+    <section class="panel" id="map" aria-labelledby="h-map">
+      <div class="headrow">
+        <div>
+          <p class="eyebrow">Step 2 · Zoom</p>
+          <h2 id="h-map">Where the fields are</h2>
+          <p class="sub">Each field is a dot sized by its acreage, and each farm is named by its fields. From zoom level 10 the field's outline replaces its dot; from level 12 the field's name is written inside the outline.</p>
+        </div>
+        <div class="legend" id="band-legend"></div>
+      </div>
+      <div class="axisbar">
+        <span class="lbl visually-hidden">Zoom to</span>
+        <div class="seg" id="zoomto" role="group" aria-label="Zoom to"></div>
+        <div class="seg" id="basemap" role="group" aria-label="Basemap"></div>
+      </div>
+      <div class="map-wrap">
+        <div id="mapplot" class="plot plot-map"></div>
+      </div>
+      <p class="cap" id="mapnote"></p>
+      <div class="rotblock" style="margin-top:18px">
+        <div class="headrow">
+          <div>
+            <h3>Crop sequence by year</h3>
+            <p class="sub" id="rot-sub"></p>
+          </div>
+          <div class="rotlegend" id="rotlegend"></div>
+        </div>
+        <div class="rotwrap">
+          <table class="rot" id="rot"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="explore" aria-labelledby="h-explore">
+      <div class="panel-head">
+        <p class="eyebrow">Step 2 · Filter</p>
+        <h2 id="h-explore">Compare and brush</h2>
+        <p class="sub">Draw a box around a group of fields to keep only them. Every chart, the map, the action lists and the table follow.</p>
+      </div>
+      <div class="chiprow" id="queries" role="group" aria-label="Quick filters"></div>
+      <figure class="fig">
+        <figcaption><strong>Fields on two measures</strong><span id="scatter-cap"></span></figcaption>
+        <div class="axisbar">
+          <label for="xaxis">X</label><select id="xaxis"></select>
+          <label for="yaxis">Y</label><select id="yaxis"></select>
+          <label for="colorby">Colour</label><select id="colorby"></select>
+          <div class="seg" id="dragmode" role="group" aria-label="Pointer tool"></div>
+        </div>
+        <div id="scatter" class="plot" style="height:460px"></div>
+      </figure>
+    </section>
+
+    <section class="panel" id="canopy" aria-labelledby="h-canopy">
+      <div class="panel-head">
+        <p class="eyebrow">Relate</p>
+        <h2 id="h-canopy">Canopy vigour from satellite</h2>
+        <p class="sub">NDVI for each field in focus, with and without the effect of the season and the crop.</p>
+      </div>
+      <div class="two">
+        <figure class="fig">
+          <figcaption><strong>NDVI through the year</strong><span>One line per field in focus over every satellite scene, coloured by farm. The thick line is the selected field.</span></figcaption>
+          <div id="ndvi-series" class="plot" style="height:320px"></div>
+        </figure>
+        <figure class="fig">
+          <figcaption><strong>Peak NDVI by crop</strong><span id="ndvi-crop-cap"></span></figcaption>
+          <div id="ndvi-crop" class="plot" style="height:320px"></div>
+        </figure>
+      </div>
+      <figure class="fig" style="margin-top:18px">
+        <figcaption><strong>Peak NDVI by year</strong><span id="ndvi-heat-cap"></span></figcaption>
+        <div id="ndvi-heat" class="plot" style="height:300px"></div>
+      </figure>
+    </section>
+
+    <section class="panel" id="weather" aria-labelledby="h-weather">
+      <div class="headrow">
+        <div>
+          <p class="eyebrow">History</p>
+          <h2 id="h-weather">Rain, temperature and heat accumulation</h2>
+          <p class="sub" id="weather-sub"></p>
+        </div>
+        <div class="chiprow" id="wxyears" role="group" aria-label="Weather year" style="margin:0"></div>
+      </div>
+      <div class="wx-panels" id="wx-panels"></div>
+      <figure class="fig">
+        <figcaption><strong>Cumulative growing degree days</strong><span id="gdd-cap"></span></figcaption>
+        <div id="gdd" class="plot" style="height:320px"></div>
+      </figure>
+    </section>
+
+    <section class="panel" id="relate" aria-labelledby="h-relate">
+      <div class="panel-head">
+        <p class="eyebrow">Relate</p>
+        <h2 id="h-relate">Which conditions travel together</h2>
+        <p class="sub">Each point is one field in focus. Click a point in either chart to select its field.</p>
+      </div>
+      <figure class="fig">
+        <figcaption><strong>Scatterplot matrix</strong><span id="splom-cap"></span></figcaption>
+        <div class="legend" id="splom-legend" style="margin:0 0 8px"></div>
+        <div id="splom" class="plot" style="height:700px"></div>
+      </figure>
+      <figure class="fig" style="margin-top:18px">
+        <figcaption><strong>Correlation with <span id="target-word"></span></strong><span>Pearson's r across the fields in focus. A positive bar means both rise together; it does not show that one causes the other.</span></figcaption>
+        <div class="axisbar"><label for="target">Target</label><select id="target"></select></div>
+        <div id="corr" class="plot" style="height:400px"></div>
+      </figure>
+    </section>
+
+    <section class="panel" id="sustainability" aria-labelledby="h-sustain">
+      <div class="panel-head">
+        <p class="eyebrow">Explain</p>
+        <h2 id="h-sustain">What makes up each score</h2>
+        <p class="sub" id="sustain-sub"></p>
+      </div>
+      <div class="two">
+        <figure class="fig">
+          <figcaption><strong>Field Health Score by indicator</strong><span id="scorebars-cap"></span></figcaption>
+          <div class="legend" id="scorebars-legend" style="margin:0 0 8px"></div>
+          <div id="score-bars" class="plot" style="height:440px"></div>
+        </figure>
+        <figure class="fig">
+          <figcaption><strong>Conservation Priority Score by factor</strong><span>Higher means the field has more reasons to spend conservation effort there first.</span></figcaption>
+          <div class="legend" id="cons-legend" style="margin:0 0 8px"></div>
+          <div id="cons-bars" class="plot" style="height:440px"></div>
+        </figure>
+      </div>
+      <p class="cap" id="cons-note"></p>
+    </section>
+
+    <section class="panel" id="actions" aria-labelledby="h-actions">
+      <div class="panel-head">
+        <p class="eyebrow">Decide</p>
+        <h2 id="h-actions">Actions to consider</h2>
+        <p class="sub">Each issue shows what the data measured, a suggested response, and the decision it leaves with the grower. Click a field to see the evidence for that field.</p>
+      </div>
+      <div id="issues"></div>
+    </section>
+
+    <section class="panel" id="scoring" aria-labelledby="h-scoring">
+      <div class="panel-head">
+        <p class="eyebrow">Method</p>
+        <h2 id="h-scoring">How the scores are calculated</h2>
+        <p class="sub">The Field Health Score adds points from eight indicators. Change the weight of any indicator to see how the ranking depends on it; the thresholds do not change.</p>
+      </div>
+      <p class="formula" id="formula"></p>
+      <div class="axisbar" style="margin-top:12px">
+        <span class="lbl">Presets</span>
+        <div class="seg" id="presets" role="group" aria-label="Weight presets"></div>
+      </div>
+      <div class="steppers" id="steppers"></div>
+      <p class="notice" id="weight-note" role="status"></p>
+      <div class="rules" id="rules"></div>
+    </section>
+
+    <section class="panel" id="fields" aria-labelledby="h-fields">
+      <div class="panel-head">
+        <p class="eyebrow">Step 3</p>
+        <h2 id="h-fields">All fields in focus</h2>
+        <p class="sub" id="fields-sub"></p>
+      </div>
+      <div class="tablewrap">
+        <table class="data" id="table"></table>
+      </div>
+      <p class="cap" id="table-note"></p>
+    </section>
+
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Selected field">
+    <button class="rail-toggle" id="rail-toggle" type="button" aria-expanded="false" aria-controls="rail-body">Field details</button>
+    <div class="rail-body" id="rail-body"></div>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <h2>Data sources</h2>
+    <ul id="sources"></ul>
+    <h2>Design</h2>
+    <p id="credits"></p>
+    <h2>Not included</h2>
+    <p id="skipped"></p>
+    <p class="stamp" id="footer-stamp"></p>
+  </div>
+</footer>
+
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>__PLOTLY_JS__</script>
+<script>__APP_JS__</script>
+</body>
+</html>
