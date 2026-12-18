@@ -10,6 +10,7 @@ EXPECTED_SKILLS=(
   my-farm-advisor
   my-farm-breeding-trial-management
   my-farm-qtl-analysis
+  my-farm-row-crop-intelligence
 )
 
 FORBIDDEN_PATHS=(

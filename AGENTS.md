@@ -15,6 +15,7 @@ Maturity: `my-farm-advisor` and its data pipeline are the active build focus —
 everything else stands on. The breeding and QTL skills are initial stabs (real, runnable examples,
 fewer than coming) and will expand against that foundation.
 - `my-farm-qtl-analysis/`: QTL and GWAS analysis, QC, population structure, genomic prediction, and reporting.
+- `my-farm-row-crop-intelligence/`: the reusable grower-level Row Crop Intelligence dashboard skill that builds the self-contained Field Health Intelligence HTML page and its CSV.
 
 ## Dependency boundary
 
