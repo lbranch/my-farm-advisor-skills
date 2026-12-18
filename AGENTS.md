@@ -11,6 +11,7 @@ Only these skill roots are in scope unless the task explicitly adds a new skill:
 - `my-farm-advisor/`: umbrella farm advisory, farm data pipelines, field management, imagery, soil, weather, EDA, strategy, and admin maps.
 - `my-farm-breeding-trial-management/`: breeding operations, trial design, fieldbooks, germplasm, selection, crossing, and field trial placement.
 - `my-farm-qtl-analysis/`: QTL and GWAS analysis, QC, population structure, genomic prediction, and reporting.
+- `my-farm-row-crop-intelligence/`: the reusable grower-level Row Crop Intelligence dashboard skill that builds the self-contained Field Health Intelligence HTML page and its CSV.
 
 ## Dependency boundary
 

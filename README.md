@@ -262,8 +262,8 @@ ALOS 30 m logged as ranked alternatives).
 
 ## How the catalog is organized
 
-Three skills, each a routed family of workflow areas. The router stays small;
-the knowledge lives close to the work.
+Three skills, each a routed family of workflow areas, plus one focused
+dashboard skill. The router stays small; the knowledge lives close to the work.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#e8f5e9","primaryTextColor":"#1b5e20","primaryBorderColor":"#81c784","lineColor":"#90a4ae","secondaryColor":"#e3f2fd","tertiaryColor":"#fff8e1"}}}%%
@@ -292,6 +292,10 @@ mindmap
       Structure · PCA, admixture, kinship
       Prediction · BLUP, Bayesian GP, CV
       Reporting · ideograms, reports
+    📊 row-crop-intelligence
+      Build · one grower, every field
+      Page · KPI strip, field map, charts
+      Scores · health and conservation priority
 ```
 
 ## How a request flows
@@ -493,7 +497,7 @@ interface is natural language ("show me last week's canopy for the home field"),
 the reproducibility layer is scripts + provenance, and anyone — farmer or
 geneticist — gets both without us choosing their agent harness for them.
 
-## The three skills in detail
+## The skills in detail
 
 ### 🌾 My Farm Advisor
 
@@ -530,6 +534,18 @@ geneticist — gets both without us choosing their agent harness for them.
 | Prediction | Genomic prediction, BLUP, Bayesian GP, elastic net, cross-validation |
 | Reporting | Ideograms, analysis reports, real-dataset packaging |
 
+### 📊 My Farm Row Crop Intelligence
+
+| Part | Files |
+| --- | --- |
+| Build | [`README.md`](my-farm-row-crop-intelligence/README.md), [`src/build_dashboard.py`](my-farm-row-crop-intelligence/src/build_dashboard.py) |
+| Page | [`GUIDE.md`](my-farm-row-crop-intelligence/GUIDE.md) — the Field Health Intelligence page, the scoring method and the limits |
+| Write-up | [`SUPPLEMENTARY_DASHBOARD_INFO.md`](my-farm-row-crop-intelligence/SUPPLEMENTARY_DASHBOARD_INFO.md) — project, datasets, interpretation, AI use |
+| Scores | [`src/scoring.py`](my-farm-row-crop-intelligence/src/scoring.py) — Field Health Score and Conservation Priority Score |
+
+One build reads a grower's farm data and writes a self-contained HTML dashboard
+plus a CSV, covering every field of that grower.
+
 ## Repository layout
 
 ```text
@@ -539,7 +555,8 @@ my-farm-advisor-skills/
 ├── my-farm-advisor/                 # SKILL.md, INDEX.md, AGENTS.md, workflow areas,
 │                                    # data-pipeline (ingest scripts + example fixtures)
 ├── my-farm-breeding-trial-management/
-└── my-farm-qtl-analysis/
+├── my-farm-qtl-analysis/
+└── my-farm-row-crop-intelligence/   # reusable Row Crop Intelligence dashboard skill
 ```
 
 ## Working in this repo
@@ -549,6 +566,7 @@ my-farm-advisor-skills/
 | Route a farm advisory request | [`my-farm-advisor/SKILL.md`](my-farm-advisor/SKILL.md) | `./scripts/validate.sh` |
 | Route a breeding request | [`my-farm-breeding-trial-management/SKILL.md`](my-farm-breeding-trial-management/SKILL.md) | `./scripts/validate.sh` |
 | Route a QTL request | [`my-farm-qtl-analysis/SKILL.md`](my-farm-qtl-analysis/SKILL.md) | `./scripts/validate.sh` |
+| Build a grower's dashboard | [`my-farm-row-crop-intelligence/SKILL.md`](my-farm-row-crop-intelligence/SKILL.md) | `./scripts/validate.sh` |
 | Add/refresh an example figure | The example's own README | Render, inspect, commit to `examples/**/output/` |
 | Change catalog structure | Root [`AGENTS.md`](AGENTS.md) | `bash -n scripts/validate.sh && ./scripts/validate.sh` |
 | Update docs with a feature change | [`CONTRIBUTING.md`](CONTRIBUTING.md) (doc-sync rule) | `./scripts/validate.sh` |
